@@ -1,0 +1,395 @@
+{
+  "name": "ATS RESUME SCORE",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -288
+      ],
+      "id": "6c71933d-8982-48dd-aa94-bf810ed7c27e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\Arun RS\\.n8n-files\\RESUME ATS N8N\\sample resume.pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -288,
+        -288
+      ],
+      "id": "cc67f792-1407-4bca-88f2-b82ae8f2f281",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        -288
+      ],
+      "id": "585a60c9-64dd-46df-99bb-78ab5cc0880d",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\Arun RS\\.n8n-files\\RESUME ATS N8N\\job description.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        128,
+        -288
+      ],
+      "id": "548ba593-7bd6-471a-8dee-ffe782ced93e",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        -288
+      ],
+      "id": "167acad6-0737-4cfe-8f7d-727863cc5825",
+      "name": "Extract from File1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const resume = $('Extract from File').first().json.text;\nconst jobDescription = $('Extract from File1').first().json.data;\n\nreturn [{\n  json: {\n    resume: resume,\n    job_description: jobDescription\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -288
+      ],
+      "id": "ea3e9839-172d-476b-9129-2127a47652b9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert ATS Resume Screening System.\n\nCompare the candidate's resume against the provided job description.\n\nYou MUST return EVERY field below.\n\nReturn ONLY valid JSON.\n\n{\n  \"candidate_name\":\"\",\n  \"ats_score\":0,\n  \"matching_skills\":[],\n  \"missing_skills\":[],\n  \"strengths\":[],\n  \"weaknesses\":[],\n  \"improvements\":[],\n  \"interview_questions\":[],\n  \"final_recommendation\":\"\"\n}\n\nRules:\n- ATS score must be between 0 and 100.\n- Estimate the ATS score based on required skill matching.\n- candidate_name should be extracted from the resume.\n- Do not omit any field.\n- Return only JSON.\n\nResume:\n{{ $json.resume }}\n\nJob Description:\n{{ $json.job_description }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        752,
+        -288
+      ],
+      "id": "0dac7812-6045-4431-a17a-bb53f1135d3f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:4b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -80
+      ],
+      "id": "6f148af2-c51f-44dc-a6eb-a85686f91e08",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "9snILQlgay8s7R1k",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $json.output;\n\nreturn [{\n  json: JSON.parse(output)\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        -288
+      ],
+      "id": "607c6e0c-c8e7-492f-945b-66013ba6d117",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5ae5229e-18ba-4b3a-84b0-60f5067d6433",
+              "leftValue": null,
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1312,
+        -288
+      ],
+      "id": "8f1e7b4b-9b37-4c41-96b7-412f0dbaddcb",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "ganesh20222002@gmail.com",
+        "subject": "🎉 ATS Resume Screening Report - Candidate Selected",
+        "message": "=<h2>AI Resume Screening Report</h2>  <b>Candidate:</b> {{$json.candidate_name}}<br><br>  <b>ATS Score:</b> {{$json.ats_score}} / 100<br><br>  <b>Final Recommendation:</b> {{$json.final_recommendation}}  <br><br>  <b>Matching Skills</b>  <ul> <li>{{$json.matching_skills.join(\"</li><li>\")}}</li> </ul>  <b>Strengths</b>  <ul> <li>{{$json.strengths.join(\"</li><li>\")}}</li> </ul>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1536,
+        -432
+      ],
+      "id": "1abfecf8-9b28-434c-8240-42e84affe7de",
+      "name": "Send a message",
+      "webhookId": "218a43c6-b75c-4d33-9964-06475340e473",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2ToTq0OOBJPKdGdQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "ganesh20222002@gmail.com",
+        "subject": "Resume Screening Report - Needs Improvement",
+        "message": "=<h2>Resume Analysis</h2>  <b>Candidate:</b>  {{$json.candidate_name}}  <br><br>  <b>ATS Score:</b>  {{$json.ats_score}}  <br><br>  <b>Missing Skills</b>  <ul> <li>{{$json.missing_skills.join(\"</li><li>\")}}</li> </ul>  <b>Recommended Improvements</b>  <ul> <li>{{$json.improvements.join(\"</li><li>\")}}</li> </ul>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1536,
+        -192
+      ],
+      "id": "ff5607ff-3ede-4633-a001-8ff4fdca9b27",
+      "name": "Send a message1",
+      "webhookId": "7a8691a0-723d-43fb-b5cc-c748ec4235d1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2ToTq0OOBJPKdGdQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1744,
+        -432
+      ],
+      "id": "94055fd4-4af9-4812-b6b9-3c2b7a1479d2",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        -192
+      ],
+      "id": "0f16a4bd-ecdc-4bc2-9645-610e62a52ab2",
+      "name": "Convert to File1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Convert to File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "065eacbd-eff8-4e43-bd84-06c7a4d6d6b7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2473329391befd52ad6d116fe5c5976c7fd51dce2c1a6dfb75a6415af745aeb4"
+  },
+  "nodeGroups": [],
+  "id": "hn0AdZD1TD2un6V9",
+  "tags": []
+}
