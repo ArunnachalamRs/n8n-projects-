@@ -1,0 +1,252 @@
+[
+  {
+    "timestamp": "2026-06-30T08:10:15Z",
+    "hostname": "WIN-001",
+    "source_ip": "192.168.1.15",
+    "destination_ip": "192.168.1.10",
+    "username": "john.doe",
+    "event_type": "LOGIN_SUCCESS",
+    "severity": "Low",
+    "message": "User logged in successfully."
+  },
+  {
+    "timestamp": "2026-06-30T08:12:43Z",
+    "hostname": "WEB-SERVER",
+    "source_ip": "185.23.44.78",
+    "destination_ip": "10.0.0.20",
+    "username": "-",
+    "event_type": "FAILED_LOGIN",
+    "severity": "Medium",
+    "message": "Failed login attempt for admin."
+  },
+  {
+    "timestamp": "2026-06-30T08:12:50Z",
+    "hostname": "WEB-SERVER",
+    "source_ip": "185.23.44.78",
+    "destination_ip": "10.0.0.20",
+    "username": "admin",
+    "event_type": "FAILED_LOGIN",
+    "severity": "Medium",
+    "message": "Failed login attempt."
+  },
+  {
+    "timestamp": "2026-06-30T08:13:01Z",
+    "hostname": "WEB-SERVER",
+    "source_ip": "185.23.44.78",
+    "destination_ip": "10.0.0.20",
+    "username": "admin",
+    "event_type": "FAILED_LOGIN",
+    "severity": "Medium",
+    "message": "Failed login attempt."
+  },
+  {
+    "timestamp": "2026-06-30T08:13:15Z",
+    "hostname": "WEB-SERVER",
+    "source_ip": "185.23.44.78",
+    "destination_ip": "10.0.0.20",
+    "username": "admin",
+    "event_type": "FAILED_LOGIN",
+    "severity": "High",
+    "message": "Multiple failed logins detected."
+  },
+  {
+    "timestamp": "2026-06-30T08:15:45Z",
+    "hostname": "FIREWALL-01",
+    "source_ip": "203.91.17.65",
+    "destination_ip": "10.0.0.1",
+    "username": "-",
+    "event_type": "PORT_SCAN",
+    "severity": "High",
+    "message": "Port scan detected on ports 21,22,80,443."
+  },
+  {
+    "timestamp": "2026-06-30T08:18:02Z",
+    "hostname": "MAIL-SERVER",
+    "source_ip": "172.16.10.15",
+    "destination_ip": "10.0.0.30",
+    "username": "alice",
+    "event_type": "EMAIL_SENT",
+    "severity": "Low",
+    "message": "Outgoing email sent successfully."
+  },
+  {
+    "timestamp": "2026-06-30T08:21:18Z",
+    "hostname": "WIN-002",
+    "source_ip": "192.168.1.25",
+    "destination_ip": "192.168.1.50",
+    "username": "administrator",
+    "event_type": "PRIVILEGE_ESCALATION",
+    "severity": "Critical",
+    "message": "User added to Administrators group."
+  },
+  {
+    "timestamp": "2026-06-30T08:24:30Z",
+    "hostname": "WEB-SERVER",
+    "source_ip": "101.45.78.200",
+    "destination_ip": "10.0.0.20",
+    "username": "-",
+    "event_type": "SQL_INJECTION",
+    "severity": "Critical",
+    "message": "Suspicious SQL injection payload detected."
+  },
+  {
+    "timestamp": "2026-06-30T08:28:45Z",
+    "hostname": "WIN-003",
+    "source_ip": "192.168.1.30",
+    "destination_ip": "192.168.1.100",
+    "username": "bob",
+    "event_type": "FILE_DELETED",
+    "severity": "Low",
+    "message": "User deleted temporary files."
+  },
+  {
+    "timestamp": "2026-06-30T08:31:00Z",
+    "hostname": "WIN-002",
+    "source_ip": "192.168.1.25",
+    "destination_ip": "192.168.1.1",
+    "username": "administrator",
+    "event_type": "POWERSHELL_EXECUTION",
+    "severity": "High",
+    "message": "Encoded PowerShell command executed."
+  },
+  {
+    "timestamp": "2026-06-30T08:34:15Z",
+    "hostname": "AV-SERVER",
+    "source_ip": "192.168.1.70",
+    "destination_ip": "192.168.1.70",
+    "username": "system",
+    "event_type": "MALWARE_DETECTED",
+    "severity": "Critical",
+    "message": "Trojan.Win32 detected and quarantined."
+  },
+  {
+    "timestamp": "2026-06-30T08:36:18Z",
+    "hostname": "DB-SERVER",
+    "source_ip": "192.168.1.40",
+    "destination_ip": "10.0.0.40",
+    "username": "dbadmin",
+    "event_type": "LOGIN_SUCCESS",
+    "severity": "Low",
+    "message": "Database administrator login successful."
+  },
+  {
+    "timestamp": "2026-06-30T08:40:21Z",
+    "hostname": "VPN-GATEWAY",
+    "source_ip": "88.77.55.100",
+    "destination_ip": "10.0.0.5",
+    "username": "charlie",
+    "event_type": "VPN_LOGIN",
+    "severity": "Medium",
+    "message": "VPN login from unusual country."
+  },
+  {
+    "timestamp": "2026-06-30T08:42:35Z",
+    "hostname": "DNS-SERVER",
+    "source_ip": "192.168.1.55",
+    "destination_ip": "8.8.8.8",
+    "username": "system",
+    "event_type": "DNS_REQUEST",
+    "severity": "Low",
+    "message": "Normal DNS lookup."
+  },
+  {
+    "timestamp": "2026-06-30T08:45:12Z",
+    "hostname": "WEB-SERVER",
+    "source_ip": "45.18.90.2",
+    "destination_ip": "10.0.0.20",
+    "username": "-",
+    "event_type": "XSS_ATTACK",
+    "severity": "High",
+    "message": "Cross-site scripting attempt blocked."
+  },
+  {
+    "timestamp": "2026-06-30T08:48:17Z",
+    "hostname": "FILE-SERVER",
+    "source_ip": "192.168.1.90",
+    "destination_ip": "10.0.0.60",
+    "username": "david",
+    "event_type": "FILE_ACCESS",
+    "severity": "Low",
+    "message": "File accessed normally."
+  },
+  {
+    "timestamp": "2026-06-30T08:50:55Z",
+    "hostname": "IDS",
+    "source_ip": "178.55.120.17",
+    "destination_ip": "10.0.0.15",
+    "username": "-",
+    "event_type": "DDOS_ATTEMPT",
+    "severity": "Critical",
+    "message": "Possible DDoS traffic detected."
+  },
+  {
+    "timestamp": "2026-06-30T08:55:14Z",
+    "hostname": "WIN-005",
+    "source_ip": "192.168.1.99",
+    "destination_ip": "192.168.1.20",
+    "username": "guest",
+    "event_type": "ACCOUNT_LOCKED",
+    "severity": "Medium",
+    "message": "Account locked after multiple failed logins."
+  },
+  {
+    "timestamp": "2026-06-30T08:57:42Z",
+    "hostname": "WEB-SERVER",
+    "source_ip": "91.201.88.1",
+    "destination_ip": "10.0.0.20",
+    "username": "-",
+    "event_type": "DIRECTORY_TRAVERSAL",
+    "severity": "High",
+    "message": "Directory traversal attack blocked."
+  },
+  {
+    "timestamp": "2026-06-30T09:01:10Z",
+    "hostname": "WIN-004",
+    "source_ip": "192.168.1.61",
+    "destination_ip": "192.168.1.5",
+    "username": "emma",
+    "event_type": "USB_CONNECTED",
+    "severity": "Medium",
+    "message": "USB storage device connected."
+  },
+  {
+    "timestamp": "2026-06-30T09:04:20Z",
+    "hostname": "FIREWALL-01",
+    "source_ip": "110.55.33.11",
+    "destination_ip": "10.0.0.1",
+    "username": "-",
+    "event_type": "BLOCKED_CONNECTION",
+    "severity": "Medium",
+    "message": "Connection blocked by firewall policy."
+  },
+  {
+    "timestamp": "2026-06-30T09:07:32Z",
+    "hostname": "MAIL-SERVER",
+    "source_ip": "190.200.55.99",
+    "destination_ip": "10.0.0.30",
+    "username": "-",
+    "event_type": "PHISHING_EMAIL",
+    "severity": "High",
+    "message": "Suspicious phishing email detected."
+  },
+  {
+    "timestamp": "2026-06-30T09:10:11Z",
+    "hostname": "WIN-006",
+    "source_ip": "192.168.1.88",
+    "destination_ip": "192.168.1.10",
+    "username": "frank",
+    "event_type": "LOGIN_SUCCESS",
+    "severity": "Low",
+    "message": "User login successful."
+  },
+  {
+    "timestamp": "2026-06-30T09:12:40Z",
+    "hostname": "SOC-SERVER",
+    "source_ip": "127.0.0.1",
+    "destination_ip": "127.0.0.1",
+    "username": "system",
+    "event_type": "HEALTH_CHECK",
+    "severity": "Info",
+    "message": "SOC monitoring service is running normally."
+  }
+]

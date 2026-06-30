@@ -1,0 +1,127 @@
+{
+  "name": "gmail send",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -512,
+        -1264
+      ],
+      "id": "65cdf8f1-5b4f-4157-8595-cb58d36a7b51",
+      "name": "When chat message received",
+      "webhookId": "91aa5b10-adfb-4c04-8f99-29a3a33f6bf2"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are an AI email assistant.\n\nWhenever the user asks to send an email:\n\n- Use the Gmail tool.\n- Generate a professional subject.\n- Generate a professional email body.\n- Send the email.\n- If the recipient email is missing, ask for it first."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -304,
+        -1264
+      ],
+      "id": "1fa7d310-aed3-4db1-a5d3-68c1ba9f4d81",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:4b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -1056
+      ],
+      "id": "71c67dec-ec5c-4fa3-b183-eae64c80c63a",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "9snILQlgay8s7R1k",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "romanempirearun2002@gmail.com",
+        "subject": "Hi from visual n8n",
+        "emailType": "text",
+        "message": "Hi from visual n8n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        -1056
+      ],
+      "id": "eac1bdbf-54b3-487c-ba88-f7fd2ce27bbc",
+      "name": "Send a message in Gmail",
+      "webhookId": "6e0d6a7e-94f4-4375-ab56-0aa842a33df8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2ToTq0OOBJPKdGdQ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e470056a-6a16-4f29-8170-c338f98b596e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2473329391befd52ad6d116fe5c5976c7fd51dce2c1a6dfb75a6415af745aeb4"
+  },
+  "nodeGroups": [],
+  "id": "u4mP1XMijQ6K80KR",
+  "tags": []
+}

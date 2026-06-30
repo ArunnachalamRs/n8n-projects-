@@ -1,0 +1,328 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        0
+      ],
+      "id": "6c68a6b9-1a52-48fe-9e75-2e346bad7bd2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\Arun RS\\.n8n-files\\security_logs.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "3b54d8ef-5a5c-4cca-be2f-f4e491cb8784",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        0
+      ],
+      "id": "416a49ed-d570-431d-9233-211f3da5d045",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Security Operations Center (SOC) analyst.\n\nAnalyze the following security log.\n\nProvide:\n\n1. Threat Level\n2. Attack Type\n3. Short Explanation\n4. Confidence Score (0-100%)\n5. Recommended Action\n\nReturn ONLY valid JSON.\n\n{\n  \"timestamp\":\"\",\n  \"attack_type\":\"\",\n  \"threat_level\":\"\",\n  \"confidence\":\"\",\n  \"summary\":\"\",\n  \"recommendation\":\"\"\n}\n\nSecurity Log:\n\n{{ JSON.stringify($json, null, 2) }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        432,
+        0
+      ],
+      "id": "6540be5e-d28d-4c66-8c78-d91d3b170a13",
+      "name": "AI Agent",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "model": "qwen3:4b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "eab30f44-98bb-4313-a8ee-6d51d5d0acdf",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "9snILQlgay8s7R1k",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const logs = $input.first().json.data;\n\nreturn logs.map(log => ({\n  json: log\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "67b9c9ce-d117-4421-b813-de79e3216db1",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map(item => {\n  const output = item.json.output;\n\n  return {\n    json: JSON.parse(output)\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        0
+      ],
+      "id": "580f4518-4bde-47a5-9824-d1f3026b10a0",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c8005064-7251-4374-8f81-88c5c5ffdf25",
+              "leftValue": "threat_level  ",
+              "rightValue": "None",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "fda888f7-0d41-4448-9095-a77c65a05a2d",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        976,
+        0
+      ],
+      "id": "1bfcd732-8a0b-4dbd-8c6d-8b5a0ad9ec57",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "ganesh20222002@gmail.com",
+        "subject": "🚨 Security Incident Detected",
+        "message": "=Attack Type: {{$json.attack_type}}  Threat Level: {{$json.threat_level}}  Confidence: {{$json.confidence}}  Summary: {{$json.summary}}  Recommendation: {{$json.recommendation}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        -16
+      ],
+      "id": "4c6e776a-c650-4177-b924-2890034e6092",
+      "name": "Send a message",
+      "webhookId": "67badfe7-7ad6-4899-acfa-fa0aa0565160",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2ToTq0OOBJPKdGdQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "C:\\Users\\Arun RS\\.n8n-files\\security_report.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1584,
+        -16
+      ],
+      "id": "06b0f6de-d907-45c9-bd86-8c16fddd8116",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        -16
+      ],
+      "id": "1450f5ca-c1d9-41c6-b98a-56cbe300d333",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "912b8530-878f-4343-b4b0-ddc5a5ef0d34",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2473329391befd52ad6d116fe5c5976c7fd51dce2c1a6dfb75a6415af745aeb4"
+  },
+  "nodeGroups": [],
+  "id": "fVgqt3aMvdclNyDl",
+  "tags": []
+}
